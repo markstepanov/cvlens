@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; form-action 'self'; base-uri 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; font-src 'self' blob: data:; img-src 'self' blob: data:"><title>CV Lens</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#19253c;font:14px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}header,section{display:flex;align-items:center;gap:14px}header{padding:17px 5%;background:#fff;border-bottom:1px solid #dde3eb}strong{font-size:21px;letter-spacing:-.8px;margin-right:auto}i{display:inline-block;background:#444edf;color:white;padding:2px 9px;border-radius:10px;font-style:normal}main{width:90%;max-width:1180px;margin:32px auto}h1{font-size:29px;letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0 0 15px}p,small{color:#64728b}small{font-size:13px}button,input{font:inherit;padding:10px 16px;border:1px solid #dce1eb;border-radius:10px;background:white;color:inherit}button{cursor:pointer;font-weight:550}button:hover{border-color:#535be2}button:disabled{opacity:.5;cursor:wait}#run{background:#464ee4;color:white;border:none}article{background:white;padding:24px;border-radius:18px;border:1px solid #e2e6ee;margin:16px 0}#pick{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-style:dashed;color:#404cca}#msg{color:#a33934}aside{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}aside article{margin:0}summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 0}summary:before{content:'›';color:#7d88a1}details[open] summary:before{transform:rotate(90deg)}summary b{width:34px;text-align:right}progress{margin-left:auto;width:27%;height:8px;border:none}progress::-webkit-progress-bar{background:#edf0f6;border-radius:8px}progress::-webkit-progress-value{background:#5863ed;border-radius:8px}label{color:#5060c7;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1px}#hero{background:#162344;color:white;padding:24px 30px;border-radius:18px;margin:18px 0;gap:24px}#hero small{color:#c6cfee}#hero div:first-child{margin-right:auto}em{font:600 38px -apple-system;color:#85ebce}li{margin:6px 0}ul{padding-left:18px}hr{border:none;border-top:1px solid #edf0f6;margin:18px 0}a{color:#444edf}footer{text-align:center;padding:65px 0}footer i{font-size:36px;margin-bottom:14px}
+</style><link rel="stylesheet" href="export.css">
+<link rel="stylesheet" href="web.css">
+<div id="gate">
+<form id="loginForm">
+<strong><i>◉</i> CV Lens</strong>
+<h1>Вход в CV Lens</h1>
+<label>Логин<input name="login" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Войти →</button><div id="authError" role="alert"></div>
+</form></div>
+<header hidden><strong><i>◉</i> CV Lens</strong><small id="identity"></small><button hidden id="manage">Администрирование</button><button id="demo">Демо-отчёт</button><button id="logout">Выйти</button></header>
+<main hidden><h1>Анализ резюме</h1>
+<article><section><button id="pick">＋ Выбрать CV · PDF или TXT до 10 МБ</button><button id="run">Оценить CV →</button></section>
+<p>При оценке файл отправляется в OpenAI. Используйте CV с разрешения кандидата. </p><div id="msg" role=status></div></article>
+<section id="actions" hidden><button id="pdf">Отчёт PDF</button><button id="copy">Копировать Markdown</button><small id="notice"></small></section><div id="result"><footer><i>↗</i><h2>Загрузите первое резюме</h2><p>Оценка по семи критериям, подходящие позиции и рекомендации по улучшению.<br>Посмотреть пример без API-ключа можно в демо-отчёте.</p></footer></div></main>
+<div id="loading" hidden role="status"><span></span><b></b></div>
+
+<div id="adminPanel" hidden>
+<h1>Администрирование</h1>
+<nav><button data-tab="usersTab">Пользователи</button><button data-tab="apiTab">OpenAI</button><button data-tab="promptTab">Промпты</button></nav>
+<div id="adminMsg" role="status"></div>
+<article id="usersTab"><h2>Новый пользователь</h2>
+<form id="addUser"><input name="login" required placeholder="Логин" autocomplete="off" minlength="3"><input name="password" type="password" required minlength="12" autocomplete="new-password" placeholder="Пароль от 12 символов"><button class="primary">Добавить</button></form>
+<p>Пользователю доступны анализ резюме и подготовка промптов для ChatGPT.</p><div id="accounts"></div></article>
+<article id="apiTab" hidden><h2>API-ключ OpenAI</h2><p id="keyStatus"></p>
+<form id="keyForm"><input name="key" autocomplete="off" type="password" required placeholder="sk-…"><button class="primary">Сохранить в Vault</button><button type="button" id="deleteKey">Удалить</button></form>
+<p>Один ключ для всех пользователей. После сохранения значение скрыто. Модель GPT-4.1.</p></article>
+<article id="promptTab" hidden><form id="promptsForm">
+<h2>Системные промпты</h2><p>Изменения применяются ко всем следующим запросам.</p>
+<label>Анализ резюме<textarea required name="analysis" spellcheck="false"></textarea></label>
+<label>Создание промпта для ChatGPT<textarea required name="rewrite" spellcheck="false"></textarea></label>
+<label>Поиск вакансий<textarea required name="search" spellcheck="false"></textarea></label><button class="primary">Сохранить промпты</button></form></article>
+</div>
+<script src="web.js"></script><script src="viewer.js"></script><script src="ui.js"></script></html>

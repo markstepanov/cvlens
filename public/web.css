@@ -1,0 +1,38 @@
+#gate{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at top left,#dee6ff,transparent 65%),#f5f7fb}
+#loginForm{width:min(395px,92vw);background:white;border:1px solid #e0e5f2;box-shadow:0 16px 65px #27396812;border-radius:22px;padding:34px}
+#loginForm h1{margin:24px 0 20px;font-size:25px}
+#loginForm input,#loginForm button,textarea{display:block;width:100%;margin:6px 0 16px}
+#loginForm input:focus,textarea:focus{outline:2px solid #969ffe}
+#loginForm label,#promptsForm label{text-transform:none;letter-spacing:0;font-size:14px;color:#384765}
+#loginForm button{margin:25px 0 0}
+.primary,nav .active{background:#464ee4;color:white;border-color:transparent}
+#authError,[role=alert]{color:#ae2639;margin-top:8px}
+#adminPanel{width:90%;max-width:970px;margin:36px auto}
+nav,#addUser,#keyForm{display:flex;gap:10px;flex-wrap:wrap}
+nav{margin:22px 0}
+#addUser input,#keyForm input{flex:1;min-width:165px}
+#accounts section{padding:14px 0;border-top:1px solid #e5eaf0}
+#accounts b{flex:1;overflow-wrap:anywhere}
+#adminMsg{color:#185e52}
+#promptsForm textarea{font:14px/1.5 monospace;resize:vertical;height:260px;border:1px solid #ccd5e5;border-radius:12px;padding:14px}
+header{flex-wrap:wrap}
+@media(max-width:750px){aside{display:block}section{flex-wrap:wrap}header{gap:5px}button{padding:8px}article{padding:15px}#identity{display:none}#pick{flex-basis:100%}summary{font-size:12px;gap:6px}}
+@media print{#adminPanel,#gate{display:none}}
+.guideForm{margin:18px 0 30px;padding:18px;border-radius:14px;background:#f4f6ff}
+.guideForm label{font-size:14px;text-transform:none;letter-spacing:0}
+.guideOutput{margin-top:20px}
+.guideOutput textarea{line-height:1.65}
+.guideOutput span{color:#166243}
+#jobs h2{margin:0 auto 0 0}
+#jobs section{flex-wrap:wrap;margin:8px 0}
+#jobs a{color:#3546c9;text-underline-offset:3px}
+.job{border-top:1px solid #e2e6ee;padding:16px 0;overflow-wrap:anywhere}
+.job p{margin:9px 0;color:#394961}
+.match{background:#e0f6ef;color:#116348;border-radius:20px;padding:5px 12px}
+#jobsStatus{color:#556480}
+.working:before{content:"";display:inline-block;margin-right:9px;border:2px solid #ced3ff;border-top-color:#464ee4;width:12px;height:12px;border-radius:50%;animation:turn .8s linear infinite}
+@media print{#jobs .controls,#jobs button,#jobs:not(:has(.job)){display:none}.job{break-inside:avoid}}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px 34px;padding-left:25px}
+.targets li{padding:8px 6px;break-inside:avoid}
+.targets li::marker{color:#464ee4;font-weight:700}
+.targets li div{margin:4px 0;color:#42516b}

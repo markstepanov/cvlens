@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "candidate": {
+    "full_name": "Алексей Орлов",
+    "current_position": "Technical Support Lead",
+    "current_location": "Tashkent, Uzbekistan",
+    "years_of_experience": 5.8,
+    "seniority": "lead",
+    "industries": [
+      "Transportation",
+      "Logistics SaaS",
+      "Fleet Management",
+      "Telematics"
+    ],
+    "target_country": "United Kingdom",
+    "requires_visa_sponsorship": null
+  },
+  "assessment": {
+    "overall_score": 8.3,
+    "domain_expertise": {
+      "score": 9.5,
+      "reasoning": "Глубокая экспертиза в транспортном SaaS и американском регулировании.",
+      "evidence": [
+        "FMCSA, ELD, HOS",
+        "Платформа с 12000 водителей"
+      ],
+      "confidence": "high"
+    },
+    "achievement_measurability": {
+      "score": 9,
+      "reasoning": "Большинство достижений подкреплено количественными показателями.",
+      "evidence": [
+        "Сокращение времени ответа с 60 до 2 минут",
+        "Масштабирование команды с 2 до 8 сотрудников"
+      ],
+      "confidence": "high"
+    },
+    "leadership_experience": {
+      "score": 8.5,
+      "reasoning": "Продемонстрирован опыт управления и развития команды.",
+      "evidence": [
+        "20+ интервью",
+        "10+ сотрудников прошли менторинг"
+      ],
+      "confidence": "high"
+    },
+    "structure_and_readability": {
+      "score": 9,
+      "reasoning": "Логичная и лаконичная структура.",
+      "evidence": [
+        "Стандартные разделы",
+        "Последовательная хронология"
+      ],
+      "confidence": "medium"
+    },
+    "ats_optimization": {
+      "score": 8,
+      "reasoning": "Присутствуют релевантные отраслевые ключевые слова.",
+      "evidence": [
+        "Technical Support Lead",
+        "SQL, Postman, FMCSA"
+      ],
+      "confidence": "medium"
+    },
+    "technical_depth": {
+      "score": 7,
+      "reasoning": "Технический опыт присутствует, но глубина диагностики недостаточно раскрыта.",
+      "evidence": [
+        "SQL",
+        "Postman",
+        "Integration troubleshooting"
+      ],
+      "confidence": "medium"
+    },
+    "relocation_competitiveness": {
+      "score": 7.5,
+      "reasoning": "Сильная нишевая экспертиза, но доступность работодателей со спонсорством не проверена.",
+      "evidence": [
+        "Опыт работы с американским рынком",
+        "Отраслевая специализация"
+      ],
+      "confidence": "medium"
+    }
+  },
+  "recommended_positions": [
+    {
+      "title": "Technical Support Manager",
+      "seniority": "manager",
+      "match_score": 90,
+      "reasoning": "Соответствует управленческому и техническому опыту кандидата.",
+      "supporting_evidence": [
+        "Управление командой из 8 сотрудников",
+        "Построение круглосуточной поддержки"
+      ],
+      "missing_competencies": [
+        "Budget ownership",
+        "SLA management"
+      ],
+      "industries": [
+        "Logistics SaaS",
+        "Fleet Management"
+      ],
+      "salary_uk": {
+        "min": 55000,
+        "max": 75000,
+        "currency": "GBP",
+        "period": "annual",
+        "type": "gross_base",
+        "data_status": "estimated"
+      },
+      "sponsorship_prospects": "unknown",
+      "application_priority": "high"
+    }
+  ],
+  "improvements": [
+    {
+      "id": "IMP-001",
+      "priority": "high",
+      "section": "Professional Experience",
+      "problem": "Недостаточно раскрыты бизнес-метрики.",
+      "impact": "Снижает конкурентоспособность на управленческие позиции.",
+      "recommendation": "Добавить показатели SLA, CSAT и операционных расходов, если они доступны.",
+      "example": "Improved SLA compliance from [X]% to [Y]%.",
+      "requires_additional_information": true,
+      "questions_for_candidate": [
+        "Какой процент обращений закрывался в рамках SLA?",
+        "Как измерялась удовлетворенность клиентов?",
+        "Как изменилась стоимость обработки обращения?"
+      ]
+    },
+    {
+      "id": "IMP-002",
+      "priority": "medium",
+      "section": "Leadership",
+      "problem": "Неясна роль кандидата в развитии команды.",
+      "impact": "Сложно оценить управленческий опыт.",
+      "recommendation": "Уточните, как вы обучали новых сотрудников и оценивали их результаты.",
+      "example": "Mentored [N] new hires during onboarding.",
+      "requires_additional_information": true,
+      "questions_for_candidate": [
+        "Сколько сотрудников вы обучили лично?",
+        "Как вы проверяли готовность к самостоятельной работе?"
+      ]
+    }
+  ],
+  "salary_assessment": {
+    "currency": "GBP",
+    "period": "annual",
+    "type": "gross_base",
+    "uk_nationwide": {
+      "min": 45000,
+      "max": 65000
+    },
+    "london": {
+      "min": 55000,
+      "max": 80000
+    },
+    "conservative_target": 45000,
+    "realistic_target": 65000,
+    "stretch_target": 85000,
+    "confidence": "low",
+    "data_status": "estimated",
+    "sources": []
+  },
+  "skilled_worker_visa": {
+    "overall_status": "requires_verification",
+    "professional_suitability": "potentially_suitable",
+    "occupation_eligibility": "requires_verification",
+    "salary_eligibility": "requires_verification",
+    "english_requirement": "requires_verification",
+    "licensed_sponsor_required": true,
+    "certificate_of_sponsorship_required": true,
+    "potential_soc_codes": [],
+    "general_salary_threshold": null,
+    "occupation_going_rate": null,
+    "immigration_rules_verified": false,
+    "rules_verified_at": null,
+    "blocking_factors": [],
+    "unknown_factors": [
+      "Применимый SOC occupation code",
+      "Актуальные зарплатные требования",
+      "Наличие лицензированного работодателя",
+      "Подтверждение английского языка"
+    ],
+    "recommendations": [
+      "Проверить SOC code по фактическим обязанностям.",
+      "Проверить актуальные требования GOV.UK.",
+      "Искать работодателей с лицензией спонсора."
+    ],
+    "sources": []
+  },
+  "summary": {
+    "strengths": [
+      "Доменная экспертиза",
+      "Измеримые достижения",
+      "Управленческий опыт",
+      "AI Automation"
+    ],
+    "weaknesses": [
+      "Недостаточно раскрытая техническая глубина",
+      "Отсутствие некоторых бизнес-метрик"
+    ],
+    "recommended_strategy": "Таргетировать международные компании в сфере Logistics SaaS и Fleet Management.",
+    "international_market_readiness": "strong",
+    "additional_information_required": true
+  },
+  "phrases": [
+    {
+      "quote": "Reduced first response time from 60 to 2 minutes",
+      "kind": "strong",
+      "why": "Указаны исходное и конечное значения. Видно, насколько быстрее команда стала отвечать клиентам."
+    },
+    {
+      "quote": "Responsible for customer support",
+      "kind": "weak",
+      "why": "Описана обязанность. Добавьте объём обращений и результат, за который отвечали лично."
+    },
+    {
+      "quote": "Improved SLA performance",
+      "kind": "unclear",
+      "why": "Неясно, какой показатель SLA изменился, за какой период и на сколько."
+    }
+  ],
+  "top_companies": [
+    {
+      "name": "Samsara",
+      "domain": "Телематика и безопасность автопарков",
+      "reason": "Опыт с ELD и HOS применим при поддержке решений для водителей.",
+      "role": "Technical Support Lead"
+    },
+    {
+      "name": "Geotab",
+      "domain": "Управление автопарками",
+      "reason": "Опыт сопровождения платформы для 12 000 водителей полезен для поддержки крупных клиентов.",
+      "role": "Customer Support Manager"
+    },
+    {
+      "name": "Webfleet",
+      "domain": "Мониторинг транспорта",
+      "reason": "Опыт работы с телематикой и API помогает разбирать проблемы интеграций.",
+      "role": "Integration Support Lead"
+    },
+    {
+      "name": "Microlise",
+      "domain": "Транспортная логистика",
+      "reason": "Опыт масштабирования поддержки с 2 до 8 человек применим в продуктах для транспортных компаний.",
+      "role": "Support Team Lead"
+    }
+  ]
+}

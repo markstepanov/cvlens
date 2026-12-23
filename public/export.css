@@ -1,0 +1,103 @@
+[hidden]{display:none!important}
+#forget{padding:2px 7px;font-size:12px}
+#actions{justify-content:flex-end}
+.phrase{position:relative;margin:10px 0;padding:12px 16px;border-radius:10px;cursor:help;overflow-wrap:anywhere}
+.strong{background:#dcf8eb;color:#106243}
+.weak{background:#ffe4e6;color:#9d2032}
+.unclear{background:#fff1b9;color:#765200}
+.phrase b{display:block;font-size:12px;margin-bottom:3px}
+.why{display:none}
+@media screen{
+.phrase:is(:hover,:focus) .why{display:block;position:absolute;bottom:calc(100% - 3px);left:10px;max-width:min(470px,90%);background:#17243b;color:white;box-shadow:0 5px 16px #10204733;border-radius:11px;padding:14px;z-index:3}
+}
+@page{size:A4;margin:14mm}
+@media print{
+header,main>article,main>h1,#actions,#result>details,#phrases small{display:none!important}
+body{background:white;font-size:12px;-webkit-print-color-adjust:exact}
+main{margin:0;width:100%}
+aside{display:block}
+article,aside article{padding:10px;margin:8px 0;border:none}
+.phrase,details,li,#hero,p{break-inside:avoid}
+.why{display:block;margin-top:5px;color:#24344a}
+h2,label,summary{break-after:avoid}
+summary:before{display:none}
+h1{font-size:22px}
+}
+.textLayer{
+  --csstools-color-scheme--light:initial;
+  color-scheme:only light;
+
+  position:absolute;
+  text-align:initial;
+  inset:0;
+  overflow:clip;
+  opacity:1;
+  line-height:1;
+  -webkit-text-size-adjust:none;
+     -moz-text-size-adjust:none;
+          text-size-adjust:none;
+  forced-color-adjust:none;
+  transform-origin:0 0;
+  caret-color:CanvasText;
+  z-index:0;
+}
+
+.textLayer.highlighting{
+    touch-action:none;
+  }
+
+.textLayer :is(span,br){
+    color:transparent;
+    position:absolute;
+    white-space:pre;
+    cursor:text;
+    transform-origin:0% 0%;
+  }
+
+.textLayer{
+  --min-font-size:1;
+  --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv:calc(1 / var(--min-font-size));
+}
+
+.textLayer  > :not(.markedContent),.textLayer .markedContent span:not(.markedContent){
+    z-index:1;
+
+    --font-height:0;
+    font-size:calc(var(--text-scale-factor) * var(--font-height));
+
+    --scale-x:1;
+    --rotate:0deg;
+    transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+
+.textLayer .markedContent{
+    display:contents;
+  }
+
+@media print{#viewer,#tip{display:none!important}}
+#viewer h2{margin:0 auto 0 0}
+#viewer section{flex-wrap:wrap;gap:8px}
+#viewer section span{padding:4px 10px;border-radius:8px;font-size:12px}
+.pages{margin-top:14px;padding:16px;background:#e9edf4;border-radius:12px;max-height:78vh;overflow:auto}
+.sheet{position:relative;margin:auto auto 14px;background:white;box-shadow:0 2px 7px #12284518;max-width:920px}
+.sheet canvas{display:block;width:100%}
+.sheet pre{padding:6%;font:16px/1.7 -apple-system,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.hit{position:absolute;padding:0;border:0;border-radius:2px;mix-blend-mode:multiply;cursor:help}
+.hit.strong{background:#88edb6aa}
+.hit.weak{background:#ff8588aa}
+.hit.unclear{background:#ffe050bb}
+.hit:hover,.hit:focus{outline:2px solid currentColor}
+#tip{position:fixed;z-index:50;max-width:340px;padding:14px 18px;color:white;background:#17243b;border-radius:12px;box-shadow:0 6px 24px #10204738;pointer-events:none}
+.editor textarea{width:100%;min-height:105px;font:inherit;padding:14px;border:1px solid #bec7dc;border-radius:10px;margin:12px 0;resize:vertical}
+.editor small{display:block;margin-bottom:12px}
+.editor button{color:#414ace}
+.editor button[type=submit]{background:#464ee4;color:white}
+.editor [role=alert]{color:#a33934}
+.last{border-left:3px solid #27916a;background:#effaf6;padding:14px 18px;border-radius:6px}
+@media print{.editor,body>article{display:none!important}}
+#loading{position:fixed;z-index:9999;background:#182342;color:white;border-radius:14px;padding:17px 22px;box-shadow:0 12px 42px #14234344}
+#loading{left:50%;bottom:36px;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+#loading span{width:19px;height:19px;border:2px solid #ffffff45;border-top-color:#8aefd5;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loading span{animation:none}}

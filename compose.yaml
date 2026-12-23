@@ -1,0 +1,48 @@
+name: cvlens
+services:
+  vault:
+    image: hashicorp/vault:1.21
+    command: server
+    environment:
+      VAULT_LOCAL_CONFIG: '{"storage":{"file":{"path":"/vault/file"}},"listener":{"tcp":{"address":"0.0.0.0:8200","tls_disable":true}},"disable_mlock":true,"api_addr":"http://vault:8200","ui":false}'
+    volumes: [vault:/vault/file]
+    networks: [private]
+    restart: unless-stopped
+  init:
+    image: node:24-bookworm-slim
+    command: node /bootstrap.js
+    volumes: [./bootstrap.js:/bootstrap.js:ro,bootstrap:/bootstrap,access:/access,db:/data]
+    depends_on: [vault]
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","test","-f","/tmp/ready"]
+      interval: 3s
+      retries: 20
+  web:
+    build: .
+    depends_on:
+      init: {condition: service_healthy}
+    ports: ["127.0.0.1:${PORT:-3080}:3080"]
+    environment:
+      SEARCH_MODEL: ${SEARCH_MODEL:-gpt-4.1}
+      ORIGIN: ${ORIGIN:-http://localhost:3080}
+    networks: [default,private]
+    volumes: [db:/data,access:/access:ro]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3080/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      retries: 12
+networks:
+  private:
+    internal: true
+volumes:
+  vault:
+  bootstrap:
+  access:
+  db:
