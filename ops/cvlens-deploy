@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 022
+[[ $# == 1 && $1 =~ ^[a-f0-9]{40}$ ]] || exit 64
+cd /opt/cvlens
+exec 9>/run/cvlens-deploy.lock
+flock -n 9 || exit 75
+git -C source fetch -q origin main
+[[ $(git -C source rev-parse FETCH_HEAD) == "$1" ]] || { echo "Only current main may be deployed"; exit 65; }
+mkdir -p releases
+next="/opt/cvlens/releases/$1"
+old=$(readlink -f current || true)
+if [[ ! -d $next ]]; then
+  tmp=$(mktemp -d releases/tmp.XXXXXXXX)
+  git -C source archive "$1" | tar -x -C "$tmp"
+  chmod 755 "$tmp"
+  mv "$tmp" "$next"
+fi
+export ORIGIN=http://10.77.0.1 PORT=3080
+compose(){ docker compose -p cvlens -f "$1/compose.yaml" "${@:2}"; }
+compose "$next" config -q
+compose "$next" build web
+if [[ -f "$old/compose.yaml" && "$old" != "$next" ]]; then
+  install -d -m700 /var/backups/cvlens
+  compose "$old" exec -T web node -e 'const {db}=require("./accounts");db.exec("VACUUM INTO "+String.fromCharCode(39)+"/tmp/cv-before.db"+String.fromCharCode(39))'
+  docker cp "$(compose "$old" ps -q web)":/tmp/cv-before.db /var/backups/cvlens/"$(date -u +%Y%m%dT%H%M%SZ)".db
+  compose "$old" exec -T web node -e 'require("node:fs").unlinkSync("/tmp/cv-before.db")'
+fi
+if compose "$next" up -d --no-build --wait --wait-timeout 150 && curl -fsS --max-time 8 http://127.0.0.1:3080/health; then
+  if [[ -f "$old/compose.yaml" && "$old" != "$next" ]]; then ln -sfn "$old" previous; fi
+  ln -sfn "$next" current
+  echo " Deployed $1"
+else
+  if [[ -f "$old/compose.yaml" && "$old" != "$next" ]]; then
+    echo "Rebuilding previous release"
+    compose "$old" up -d --build --wait
+  fi
+  exit 1
+fi
