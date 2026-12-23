@@ -23,8 +23,11 @@ compose "$next" config -q
 compose "$next" build web
 if [[ -f "$old/compose.yaml" && "$old" != "$next" ]]; then
   install -d -m700 /var/backups/cvlens
-  compose "$old" exec -T web node -e 'const {db}=require("./accounts");db.exec("VACUUM INTO "+String.fromCharCode(39)+"/tmp/cv-before.db"+String.fromCharCode(39))'
-  docker cp "$(compose "$old" ps -q web)":/tmp/cv-before.db /var/backups/cvlens/"$(date -u +%Y%m%dT%H%M%SZ)".db
+  compose "$old" exec -T web node -e 'const {db}=require("./accounts");const f="/tmp/cv-before.db";require("fs").rmSync(f,{force:true});db.prepare("VACUUM INTO ?").run(f)'
+  backup=/var/backups/cvlens/$(date -u +%Y%m%dT%H%M%SZ).db
+  (umask 077; compose "$old" exec -T web cat /tmp/cv-before.db > "$backup.tmp")
+  test -s "$backup.tmp" && mv "$backup.tmp" "$backup"
+  test -s "$backup"
   compose "$old" exec -T web node -e 'require("node:fs").unlinkSync("/tmp/cv-before.db")'
 fi
 if compose "$next" up -d --no-build --wait --wait-timeout 150 && curl -fsS --max-time 8 http://127.0.0.1:3080/health; then
